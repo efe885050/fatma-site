@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Fatma ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+
+body{
+background:linear-gradient(135deg,#000,#0A1931,#800020);
+color:white;
+overflow-x:hidden;
+}
+
+/* LOGIN */
+#login{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.card{
+width:100%;
+max-width:650px;
+padding:45px;
+background:rgba(255,255,255,0.06);
+backdrop-filter:blur(20px);
+border-radius:25px;
+text-align:center;
+}
+
+input{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+text-align:center;
+font-size:18px;
+background:rgba(255,255,255,0.1);
+color:white;
+outline:none;
+margin-top:15px;
+}
+
+button{
+padding:12px 30px;
+border:none;
+border-radius:12px;
+background:#800020;
+color:white;
+cursor:pointer;
+margin-top:15px;
+}
+
+.hint{margin-top:15px;font-size:14px;opacity:.8;}
+.example{font-size:12px;opacity:.6;margin-top:5px;}
+
+/* WELCOME */
+#success{
+display:none;
+position:fixed;
+inset:0;
+background:black;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:999;
+text-align:center;
+}
+
+.heart{
+font-size:120px;
+animation:grow 2s ease forwards;
+}
+
+@keyframes grow{
+from{transform:scale(.3);opacity:0;}
+to{transform:scale(1.5);opacity:1;}
+}
+
+/* MEMORY */
+#memory{
+display:none;
+padding:50px 20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+max-width:1200px;
+margin:auto;
+}
+
+.cardBox{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+border-radius:20px;
+padding:15px;
+}
+
+.cardBox img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:15px;
+background:#111;
+}
+
+.text{
+margin-top:10px;
+padding:10px;
+background:rgba(255,255,255,0.1);
+border-radius:10px;
+}
+
+/* TIMER */
+#timer{
+position:fixed;
+bottom:20px;
+right:20px;
+background:rgba(0,0,0,0.6);
+padding:10px 15px;
+border-radius:10px;
+font-size:20px;
+}
+
+/* ASK BOX */
+#askBox{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.85);
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:1000;
+text-align:center;
+}
+
+.btnGroup{
+display:flex;
+flex-direction:row;
+gap:30px;
+margin-top:20px;
+justify-content:center;
+align-items:center;
+}
+
+#askBox button{
+padding:12px 30px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+position:relative;
+}
+
+#yesBtn{background:#800020;color:white;}
+
+#noBtn{
+background:#333;
+color:white;
+position:relative;
+}
+
+/* FULL IMAGE */
+#fullImg{
+display:none;
+position:fixed;
+inset:0;
+z-index:9999;
+}
+
+#fullImg img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* HEARTS */
+.hearts{
+position:fixed;
+inset:0;
+pointer-events:none;
+}
+
+.heartFloat{
+position:absolute;
+bottom:-20px;
+color:pink;
+animation:up 6s linear infinite;
+}
+
+@keyframes up{
+0%{transform:translateY(0) scale(.5);opacity:.5;}
+100%{transform:translateY(-120vh) scale(2);opacity:0;}
+}
+
+/* CRACK EFFECT */
+body.crack{
+animation:shake .3s infinite;
+filter:contrast(2) brightness(1.2);
+}
+
+@keyframes shake{
+0%{transform:translate(2px,2px);}
+50%{transform:translate(-2px,-2px);}
+100%{transform:translate(2px,2px);}
+}
+
+.crackFlash{
+position:fixed;
+inset:0;
+background:white;
+opacity:.2;
+z-index:9998;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="c:\Users\qwerty\Desktop\Gülden - Yatsın Yanıma.mp3.mpeg" type="audio/mpeg">
+</audio>
+
+<!-- LOGIN -->
+<div id="login">
+<div class="card">
+
+<h1>A Special Place ❤️</h1>
+
+<input id="code" placeholder="DD.MM.YYYY">
+
+<div class="İPUCU">İPUCU: Fatma'nın doğum günü</div>
+<div class="example">Example: 15.04.2009</div>
+
+<button onclick="check()">Enter</button>
+
+</div>
+</div>
+
+<!-- WELCOME -->
+<div id="success">
+<div class="heart">❤️</div>
+<h2>Hoş Geldin Fatma ❤️</h2>
+</div>
+
+<!-- MEMORY -->
+<div id="memory">
+
+<div class="hearts" id="hearts"></div>
+
+<div id="timer">60</div>
+
+<div id="askBox">
+<h2>Beni affeder misin?</h2>
+
+<div class="btnGroup">
+<button id="yesBtn" onclick="yes()">Evet</button>
+<button id="noBtn" onclick="moveNo()">Hayır</button>
+</div>
+
+</div>
+
+<div id="fullImg">
+<img id="bigImage">
+</div>
+
+<div class="grid">
+
+<div class="cardBox">
+<img id="img1" src="WhatsApp Image 2026-06-15 at 02.44.00 (1).jpeg">
+<div class="text" id="t1"></div>
+</div>
+
+<div class="cardBox">
+<img id="img2" src="WhatsApp Image 2026-06-15 at 02.44.00 (2).jpeg">
+<div class="text" id="t2"></div>
+</div>
+
+<div class="cardBox">
+<img id="img" src="/WhatsApp Image 2026-06-15 at 02.44.00.jpeg">
+<div class="text" id="t3"></div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let noCount=0;
+let time=60;
+
+/* ANILAR SADECE KODDAN */
+const memories={
+1:"Affetmek kolay değildir, bunu biliyorum. Hatta bazen insan affetmek istese bile kalbindeki kırgınlık hemen geçmez. Bu yüzden senden anında bir cevap ya da her şeyi unutmanı beklemiyorum. Sadece bilmeni istiyorum ki, yaşananları düşündüğüm her anda keşke farklı davransaydım diyorum. Çünkü bazı insanlar hayatımıza bir kez çıkar ve değerlerini onları üzünce daha iyi anlarız..",
+2:"Eğer bir gün kalbin buna izin verirse, beni yaptığım hatayla değil, o hatadan sonra gösterdiğim samimiyetle değerlendirmeni isterim. Affedilmek benim için sadece bir hatanın kapanması değil; aramızda kaybolan güzel şeylerin yeniden nefes alabilmesi anlamına gelir. Kararın ne olursa olsun buna saygı duyacağım. Ama içimde hep, bir gün beni anlayabileceğine dair küçük de olsa bir umut taşıyacağım.",
+3:"Sen İstanbul’san, ben Fatih olurum; gerekirse gemileri karadan yürütür, imkânsız deneni mümkün kılarım.Çünkü bazıları sadece sınırları görür, bazıları ise o sınırları aşacak yolu açar."
+};
+
+function loadMemories(){
+document.getElementById("t1").innerText=memories[1];
+document.getElementById("t2").innerText=memories[2];
+document.getElementById("t3").innerText=memories[3];
+}
+
+/* LOGIN */
+function check(){
+
+if(document.getElementById("code").value==="11.12.2010"){
+
+let music=document.getElementById("music");
+music.volume=0;
+music.play();
+
+let fade=setInterval(()=>{
+if(music.volume<1) music.volume+=0.05;
+else clearInterval(fade);
+},200);
+
+document.getElementById("login").style.display="none";
+document.getElementById("success").style.display="flex";
+
+setTimeout(()=>{
+document.getElementById("success").style.display="none";
+document.getElementById("memory").style.display="block";
+
+loadMemories();
+startTimer();
+},3000);
+}
+}
+
+/* TIMER */
+function startTimer(){
+
+let interval=setInterval(()=>{
+
+time--;
+document.getElementById("timer").innerText=time;
+
+if(time<=0){
+clearInterval(interval);
+document.getElementById("askBox").style.display="flex";
+}
+},1000);
+
+}
+
+/* YES */
+function yes(){
+window.location.href="https://www.instagram.com/efeylcn_40?igsh=MWFkbWxmZDkwZ2V2dw==";
+}
+
+/* NO */
+function moveNo(){
+
+noCount++;
+
+let btn=document.getElementById("noBtn");
+
+btn.style.position="fixed";
+btn.style.left=Math.random()*(window.innerWidth-100)+"px";
+btn.style.top=Math.random()*(window.innerHeight-100)+"px";
+
+if(noCount>=5){
+crackScreen();
+}
+}
+
+/* CRACK */
+function crackScreen(){
+
+document.body.classList.add("crack");
+
+let flash=document.createElement("div");
+flash.className="crackFlash";
+document.body.appendChild(flash);
+
+setTimeout(()=>flash.remove(),200);
+
+setTimeout(()=>{
+document.body.classList.remove("crack");
+},3000);
+}
+
+/* HEARTS */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heartFloat";
+h.innerHTML="❤";
+h.style.left=Math.random()*100+"%";
+document.getElementById("hearts").appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},300);
+
+</script>
+
+</body>
+</html>
